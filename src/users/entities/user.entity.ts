@@ -4,7 +4,9 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
+import { Order } from '../../orders/entities/order.entity.js';
 
 @Entity('users')
 export class User {
@@ -22,4 +24,7 @@ export class User {
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
+  
+  @OneToMany(() => Order, (order) => order.user)
+  orders: Order[];
 }
